@@ -20,7 +20,13 @@ const mix = (a, b, t) => {
 };
 async function tex(shot, width) {
   if (!shot) return null;
-  if (shot.remote) return `${shot.remote.url}?w=${width}&fm=webp&q=80`;
+  if (shot.remote) {
+    /* Full-page CMS screenshots can be 14k+ px tall, beyond the GPU texture limit.
+       Crop the top of the page at Sanity so the texture stays small and always loads. */
+    const m = shot.remote.url.match(/-(\d+)x(\d+)\.\w+$/);
+    const crop = m && +m[2] > +m[1] * 1.3 ? `rect=0,0,${m[1]},${Math.round(+m[1] * 1.3)}&` : "";
+    return `${shot.remote.url}?${crop}w=${width}&fm=webp&q=80`;
+  }
   return (await getImage({ src: shot.local, width: Math.min(width, shot.local.width), format: "webp", quality: 80 })).src;
 }
 const cases = await Promise.all(picked.map(async (p) => {
@@ -35,7 +41,7 @@ const cases = await Promise.all(picked.map(async (p) => {
     title: p.intro || p.name, body: sentences.slice(0, 2).join(" ").trim(),
     bg: c0, grid: mix(c0, c1, 0.55), accent: (p.colors && p.colors[2]) || "#FE6F24",
     desktop: await tex(desktop, 1600), mobile: await tex(mobile, 640),
-    fallback: desktop ? (desktop.remote ? `${desktop.remote.url}?w=1200&fm=webp&q=80` : (await getImage({ src: desktop.local, width: 1200, format: "webp" })).src) : null
+    fallback: desktop ? (desktop.remote ? await tex(desktop, 1200) : (await getImage({ src: desktop.local, width: 1200, format: "webp" })).src) : null
   };
 }));
 

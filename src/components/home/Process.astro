@@ -13,31 +13,37 @@ const total = String(steps.length).padStart(2, "0");
       </div>
       <p class="lede" data-rv>Bij elke stap zie je wat jij aanlevert, wat ik doe en wat het oplevert. Zo weet je vooraf waar je aan toe bent.</p>
     </div>
-    <ol class="steps">
-      {steps.map((s, i) => (
-        <>
-          <li class="step" data-rv>
-            <div class="step-card on-brand" aria-hidden="true">
-              <span class="mono step-of">{i + 1} / {steps.length}</span>
-              <span class="step-n">{String(i + 1).padStart(2, "0")}</span>
-              <Fragment set:html={svg(i, "vis", s.title).replace('role="img"', 'aria-hidden="true" focusable="false"')} />
-              <span class="segs">{steps.map((_, k) => <i class={k <= i ? "on" : ""}></i>)}</span>
-            </div>
-            <div class="step-b">
-              <p class="mono step-lab">Stap {String(i + 1).padStart(2, "0")} / {total}</p>
-              <h3>{s.title}</h3>
-              <dl>
-                <div><dt class="mono">Jij</dt><dd>{s.clientProvides}</dd></div>
-                <div><dt class="mono">Ik</dt><dd>{s.work}</dd></div>
-                <div><dt class="mono">Resultaat</dt><dd>{s.result}</dd></div>
-              </dl>
-            </div>
-          </li>
-          {s.note && (
-            <li class="gate" data-rv><p class="mono">{s.note[0]}</p><p>{s.note[1]}</p></li>
-          )}
-        </>
-      ))}
-    </ol>
+    <div class="ww">
+      <div class="ww-panel on-brand" aria-hidden="true">
+        {steps.map((s, i) => (
+          <div class={`ww-slide${i === 0 ? " on" : ""}`} data-i={i}>
+            <span class="mono step-of">{i + 1} / {steps.length}</span>
+            <span class="step-n">{String(i + 1).padStart(2, "0")}</span>
+            <Fragment set:html={svg(i, "vis", s.title).replace('role="img"', 'aria-hidden="true" focusable="false"')} />
+            <span class="segs">{steps.map((_, k) => <i class={k <= i ? "on" : ""}></i>)}</span>
+          </div>
+        ))}
+      </div>
+      <ol class="ww-steps">
+        {steps.map((s, i) => (
+          <>
+            <li class="step" data-i={i}>
+              <div class="step-b" data-rv>
+                <p class="mono step-lab"><b>{String(i + 1).padStart(2, "0")}</b> / {total}</p>
+                <h3>{s.title}</h3>
+                <dl>
+                  <div><dt class="mono">Jij</dt><dd>{s.clientProvides}</dd></div>
+                  <div><dt class="mono">Ik</dt><dd>{s.work}</dd></div>
+                  <div><dt class="mono">Resultaat</dt><dd>{s.result}</dd></div>
+                </dl>
+              </div>
+            </li>
+            {s.note && (
+              <li class="gate" data-rv><p class="mono">{s.note[0]}</p><p>{s.note[1]}</p></li>
+            )}
+          </>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>

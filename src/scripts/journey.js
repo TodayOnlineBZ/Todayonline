@@ -29,6 +29,7 @@ async function init(root) {
       count.textContent = String(i).padStart(2, "0");
       name.textContent = segs[i]?.getAttribute("aria-label").replace(/^Naar /, "") || "";
       root.dataset.tone = sections[i]?.dataset.tone || "light";
+      dispatchEvent(new Event("journey:tone"));
       sections.forEach((s, k) => s.classList.toggle("is-on", k === i));
     }
   });

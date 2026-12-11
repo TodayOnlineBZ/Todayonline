@@ -5,11 +5,23 @@ export function all(sel, root) { return Array.prototype.slice.call((root || docu
 
 var hdr = document.querySelector(".hdr"), prog = $("prog");
 function onScroll() {
-  if (hdr) hdr.classList.toggle("scrolled", window.scrollY > 8);
+  if (hdr) { hdr.classList.toggle("scrolled", window.scrollY > 8); toneUnderHeader(); }
   if (prog) { var max = document.documentElement.scrollHeight - innerHeight; prog.style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")"; }
+}
+/* The glass header flips to light text when a dark surface scrolls beneath it. */
+var DARK = '.on-brand,.ftr,.j-ch[data-tone="dark"]';
+function toneUnderHeader() {
+  var r = hdr.querySelector(".hdr-in").getBoundingClientRect(), y = r.top + r.height / 2, el = null;
+  var stack = document.elementsFromPoint(innerWidth / 2, y);
+  for (var i = 0; i < stack.length; i++) if (!hdr.contains(stack[i])) { el = stack[i]; break; }
+  var j = el && el.closest(".journey"), dark;
+  if (j) dark = j.dataset.tone === "dark" && !j.classList.contains("no-gl") ? true : !!el.closest(DARK);
+  else dark = !!(el && el.closest(DARK));
+  document.documentElement.dataset.hdr = dark ? "dark" : "light";
 }
 onScroll();
 addEventListener("scroll", onScroll, { passive: true });
+addEventListener("journey:tone", toneUnderHeader);
 
 var nav = $("nav"), burger = $("burger");
 function closeMenu() { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Menu openen"); document.body.classList.remove("menu-open"); }
