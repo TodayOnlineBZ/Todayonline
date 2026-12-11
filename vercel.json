@@ -1,24 +1,7 @@
 {
   "redirects": [
-    {
-      "source": "/websites/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/werk/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/over/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/contact/:path*",
-      "destination": "/",
-      "permanent": true
-    }
+    { "source": "/websites/:path*", "destination": "/", "permanent": true },
+    { "source": "/over/:path*", "destination": "/#bart", "permanent": true },
+    { "source": "/contact/:path*", "destination": "/#contact", "permanent": true }
   ]
 }

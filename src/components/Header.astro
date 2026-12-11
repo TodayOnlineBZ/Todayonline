@@ -1,20 +1,26 @@
 ---
-import { Image } from "astro:assets";
-import logo from "../assets/logo.png";
-import logoDark from "../assets/logo-dark.png";
+import logo from "../assets/logo.svg";
+import logoDark from "../assets/logo-dark.svg";
+import { getContent } from "../data/cms.js";
 const { current = "" } = Astro.props;
+const { settings } = await getContent();
+const tel = settings.phone.replace(/\s/g, "");
+const home = current === "home";
+const href = (id) => (home ? `#${id}` : `/#${id}`);
 ---
 <header class="hdr">
+  <a class="skip" href="#main">Naar de inhoud</a>
   <div class="wrap hdr-in">
-    <a class="logo" href="/" data-go="top" aria-label="TodayOnline, naar boven"><Image class="logo-l" src={logo} alt="TodayOnline" widths={[240,480]} sizes="120px" loading="eager" /><Image class="logo-d" src={logoDark} alt="" aria-hidden="true" widths={[240,480]} sizes="120px" loading="eager" /></a>
-    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu openen"><span></span></button>
+    <a class="logo" href="/" aria-label="TodayOnline, naar de homepage"><img class="logo-l" src={logo.src} width="132" height="25" alt="TodayOnline" /><img class="logo-d" src={logoDark.src} width="132" height="25" alt="" aria-hidden="true" /></a>
     <nav class="nav" id="nav" aria-label="Hoofdnavigatie">
-      <a class="nl" href="/#idee" data-go="idee">Jouw idee</a>
-      <a class="nl" href="/#werkwijze" data-go="werkwijze">Werkwijze</a>
+      <a class="nl" href={href("werkwijze")}>Werkwijze</a>
       <a class={`nl${current === "werk" ? " on" : ""}`} href="/werk/" aria-current={current === "werk" ? "page" : undefined}>Werk</a>
-      <a class="nl" href="/#bart" data-go="bart">Over Bart</a>
-      <a class="btn btn-primary" href="/#contact" data-go="contact">Bespreek je project <span class="arr" aria-hidden="true">→</span></a>
+      <a class="nl" href={href("bart")}>Over Bart</a>
+      <a class="nl nl-tel mono" href={`tel:${tel}`}>{settings.phone}</a>
+      <a class="btn btn-primary btn-sm" href={href("contact")}>Bespreek je project <span class="arr" aria-hidden="true">→</span></a>
     </nav>
+    <a class="hdr-call" href={`tel:${tel}`} aria-label={`Bel Bart: ${settings.phone}`}>Bel</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu openen"><span></span></button>
   </div>
   <div class="prog" id="prog" aria-hidden="true"></div>
 </header>

@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import bart from "../../assets/bart.jpg";
+import { getContent } from "../../data/cms.js";
+const { tools } = await getContent();
+---
+<section id="bart" class="about" aria-labelledby="bart-t">
+  <div class="wrap sec">
+    <div class="about-grid">
+      <figure class="about-fig" data-rv>
+        <div class="ticks"><Image src={bart} alt="Bart Ziemerink, de persoon achter TodayOnline" widths={[420, 840]} sizes="(max-width:900px) 80vw, 420px" /></div>
+        <figcaption class="mono"><span>Bart Ziemerink</span><span>Amsterdam</span></figcaption>
+      </figure>
+      <div class="about-txt">
+        <p class="mono chap"><i></i>11 / Over Bart</p>
+        <h2 id="bart-t" data-rv>Groot denken. Direct schakelen<em>.</em></h2>
+        <div class="prose" data-rv>
+          <p>Ik ben Bart Ziemerink. Bij TodayOnline schakel je rechtstreeks met mij, van het eerste gesprek tot de livegang en ook daarna. Op sommige projecten werk ik samen met vaste partners; jij houdt gewoon contact met mij.</p>
+          <p>Met de nieuwste AI-technieken kan ik groter denken en meer maken dan ik alleen ooit kon. Het vakwerk blijft van mij: ik bepaal de richting, maak de keuzes en bewaak de kwaliteit.</p>
+        </div>
+        <dl class="facts" data-rv>
+          <div><dt class="mono">Standplaats</dt><dd>Amsterdam</dd></div>
+          <div><dt class="mono">Actief sinds</dt><dd>2019</dd></div>
+          <div><dt class="mono">Gemaakt</dt><dd>25+ websites en webshops</dd></div>
+        </dl>
+        <div class="tools" data-rv>
+          <p class="mono">Waarmee ik werk</p>
+          <ul>
+            {tools.map((t) => (
+              <li title={t.use}><span class="tool-logo" aria-hidden="true" style={`aspect-ratio:${t.ratio};-webkit-mask-image:url(${t.file});mask-image:url(${t.file})`}></span><span>{t.name}</span><span class="tool-use">{t.use}</span></li>
+            ))}
+          </ul>
+          <p class="mono tools-note">Tools, geen partnerships of certificeringen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,13 +1,24 @@
 ---
 import { SITE } from "../data/site.js";
+import { getContent } from "../data/cms.js";
+import logoDark from "../assets/logo-dark.svg";
+const { settings } = await getContent();
 const year = new Date().getFullYear();
 ---
-<footer class="wrap"><div class="ftr mono">
-  <span>2019 – {year} | {SITE.name}</span>
-  <span>
-    {SITE.socials.map(([label, href]) => <a href={href} target="_blank" rel="noopener">{label}</a>)}
-    <a href="/privacy/">Privacy</a>
-    <a href="/disclaimer/">Disclaimer</a>
-    <a href="https://leads.todayonline.nl/" target="_blank" rel="noopener">Inloggen</a>
-  </span>
-</div></footer>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <img src={logoDark.src} width="150" height="29" alt="TodayOnline" loading="lazy" />
+      <p class="ftr-claim">De slagkracht van een bureau. Gewoon contact met Bart.</p>
+    </div>
+    <div class="ftr-cols">
+      <div><p class="mono">Contact</p><a href={`mailto:${settings.email}`}>{settings.email}</a><a href={`tel:${settings.phone.replace(/\s/g, "")}`}>{settings.phone}</a><span>Amsterdam</span></div>
+      <div><p class="mono">Site</p><a href="/#werkwijze">Werkwijze</a><a href="/werk/">Werk</a><a href="/#bart">Over Bart</a><a href="/#contact">Contact</a></div>
+      <div><p class="mono">Volg</p>{SITE.socials.map(([label, href]) => <a href={href} target="_blank" rel="noopener">{label} <span aria-hidden="true">↗</span></a>)}</div>
+    </div>
+    <div class="ftr-bot mono">
+      <span>2019 – {year} · {SITE.name}</span>
+      <span><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a><a href="https://leads.todayonline.nl/" target="_blank" rel="noopener">Inloggen</a></span>
+    </div>
+  </div>
+</footer>

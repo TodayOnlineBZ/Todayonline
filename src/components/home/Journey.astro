@@ -1,0 +1,127 @@
+---
+/* Home: "Van raster tot livegang". Eight chapters over one persistent Three.js werkblad.
+   The DOM carries all meaning (headings, copy, links); the canvas is decorative (aria-hidden) and
+   the page reads completely without WebGL or with reduced motion. */
+import { getImage } from "astro:assets";
+import { getContent } from "../../data/cms.js";
+import { shotsFor } from "../../data/shots.js";
+import { GREEN } from "../../scripts/world/ledger.js";
+
+const { projects } = await getContent();
+/* The three cases in the journey (Bart, 11-12-2026). Matched by name so Sanity order does not matter. */
+const wanted = ["buddy run noord", "kinnie benelux", "reben"];
+const picked = wanted.map((n) => projects.find((p) => p.name.toLowerCase() === n)).filter(Boolean);
+for (const p of projects) if (picked.length < 3 && !picked.includes(p)) picked.push(p);
+
+const mix = (a, b, t) => {
+  const h = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
+  const [x, y] = [h(a), h(b)];
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+};
+async function tex(shot, width) {
+  if (!shot) return null;
+  if (shot.remote) return `${shot.remote.url}?w=${width}&fm=webp&q=80`;
+  return (await getImage({ src: shot.local, width: Math.min(width, shot.local.width), format: "webp", quality: 80 })).src;
+}
+const cases = await Promise.all(picked.map(async (p) => {
+  const { desktop, mobile } = shotsFor(p);
+  const [c0, c1] = p.colors || ["#083422", "#0F4A31", "#FE6F24"];
+  const paras = (p.about || "").split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+  const first = paras[0] || "";
+  const sentences = first.match(/[^.!?]+[.!?]+/g) || [first];
+  const kind = /webshop/i.test(p.services) ? "Webshop" : "Website";
+  return {
+    id: p.id, name: p.name, host: p.host, website: p.website, year: p.year, kind,
+    title: p.intro || p.name, body: sentences.slice(0, 2).join(" ").trim(),
+    bg: c0, grid: mix(c0, c1, 0.55), accent: (p.colors && p.colors[2]) || "#FE6F24",
+    desktop: await tex(desktop, 1600), mobile: await tex(mobile, 640),
+    fallback: desktop ? (desktop.remote ? `${desktop.remote.url}?w=1200&fm=webp&q=80` : (await getImage({ src: desktop.local, width: 1200, format: "webp" })).src) : null
+  };
+}));
+
+const PAPER = { bg: "#F5F8F5", grid: "#DBE3DD", ink: "#10231C" };
+const G = { bg: GREEN.bg, grid: GREEN.grid };
+const palettes = [PAPER, G, G, G, ...cases.map((c) => ({ bg: c.bg, grid: c.grid })), G];
+const steps = [
+  { n: "Werkblad" }, { n: "Schets" }, { n: "Richting" }, { n: "Opbouw" },
+  ...cases.map((c) => ({ n: c.name })), { n: "Live" }
+];
+const data = JSON.stringify({ palettes, cases: cases.map((c) => ({ id: c.id, host: c.host })), textures: cases.map((c) => ({ desktop: c.desktop, mobile: c.mobile })) });
+---
+<section class="journey" id="top" data-journey aria-labelledby="j-title">
+  <div class="j-stage" aria-hidden="true">
+    <canvas class="j-canvas"></canvas>
+  </div>
+  <script type="application/json" id="j-data" set:html={data}></script>
+
+  <div class="j-chapters">
+    <section class="j-ch j-hero" data-ch="0" data-tone="light" style={`--chbg:${PAPER.bg};--w:1.1`}>
+      <div class="wrap j-copy">
+        <p class="mono chap"><i></i>Websites en webshops op maat · Amsterdam</p>
+        <h1 id="j-title"><span class="ln">De slagkracht van</span> <span class="ln">een bureau.</span> <span class="ln"><em>Gewoon contact met Bart.</em></span></h1>
+        <p class="lede">Ik ontwerp en bouw websites en webshops voor ondernemers die verder willen dan een template. Scroll mee en zie hoe een site bij mij ontstaat, van eerste lijn tot livegang.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Bespreek je project <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#schets">Bekijk hoe ik werk</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="j-ch" id="schets" data-ch="1" data-tone="dark" style={`--chbg:${G.bg}`}>
+      <div class="wrap j-copy">
+        <p class="mono chap"><i></i>01 / Schets</p>
+        <h2>Je legt je verhaal één keer uit<em>.</em></h2>
+        <p class="lede">We beginnen met een gesprek over je bedrijf, je klanten en wat de site moet opleveren. Daarna ken ik je verhaal, en zet ik de eerste lijnen op papier.</p>
+      </div>
+    </section>
+
+    <section class="j-ch" id="richting" data-ch="2" data-tone="dark" style={`--chbg:${G.bg}`}>
+      <div class="wrap j-copy">
+        <p class="mono chap"><i></i>02 / Richting</p>
+        <h2>Meerdere richtingen. Jij kiest<em>.</em></h2>
+        <p class="lede">Met AI verken ik in korte tijd verschillende ontwerprichtingen. Je reageert op iets wat je ziet, niet op een lijst met wensen. De sterkste blijft liggen.</p>
+      </div>
+    </section>
+
+    <section class="j-ch" id="opbouw" data-ch="3" data-tone="dark" style={`--chbg:${G.bg}`}>
+      <div class="wrap j-copy">
+        <p class="mono chap"><i></i>03 / Opbouw</p>
+        <h2>Ontwerp en bouw in één hand<em>.</em></h2>
+        <p class="lede">Raster, opbouw, typografie en beeld: elke laag heeft een reden. Je ziet vroeg een preview, en scope, kosten en planning liggen vast voordat ik ga bouwen.</p>
+      </div>
+    </section>
+
+    {cases.map((c, i) => (
+      <section class="j-ch j-case" id={`case-${c.id}`} data-ch={4 + i} data-tone="dark" style={`--chbg:${c.bg};--case-acc:${c.accent}`}>
+        <div class="wrap j-copy">
+          <p class="mono chap"><i></i>{`0${4 + i}`} / {c.kind}{c.year ? ` · ${c.year}` : ""}</p>
+          <h2>{c.title.replace(/\.$/, "")}<em>.</em></h2>
+          <p class="lede">{c.body}</p>
+          <p class="j-links"><a class="go" href={`/werk/${c.id}/`}>{c.name}: over dit project <span aria-hidden="true">→</span></a><a class="go mono" href={c.website} target="_blank" rel="noopener">{c.host} <span aria-hidden="true">↗</span></a></p>
+          {c.fallback && <figure class="j-fallback"><div class="pbar"><i><b></b></i><span>{c.host}</span></div><img src={c.fallback} alt={`De website van ${c.name}`} loading="lazy" decoding="async" /></figure>}
+        </div>
+      </section>
+    ))}
+
+    <section class="j-ch" id="live" data-ch="7" data-tone="dark" style={`--chbg:${G.bg};--w:1.2`}>
+      <div class="wrap j-copy">
+        <p class="mono chap"><i></i>07 / Live</p>
+        <h2>Live. En je past het zelf aan<em>.</em></h2>
+        <p class="lede">Ik zet je site live en richt het CMS zo in dat je teksten, beelden en projecten zelf bijhoudt. Heb je daarna een vraag, dan bel of mail je mij.</p>
+        <p class="j-links"><a class="go" href="/werk/">Bekijk al het werk <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+  </div>
+
+  <nav class="j-prog" aria-label="Hoofdstukken van de reis">
+    <ol>
+      {steps.map((s, i) => <li><button type="button" data-goto={i} aria-label={`Naar ${s.n}`}><i></i></button></li>)}
+    </ol>
+    <p class="mono j-count" aria-live="off"><span data-count>00</span> / {String(steps.length - 1).padStart(2, "0")} <span class="j-name" data-name>{steps[0].n}</span></p>
+    <a class="mono j-skip" href="#na-de-reis">Sla over <span aria-hidden="true">↓</span></a>
+  </nav>
+</section>
+
+<script>
+  import "../../scripts/journey.js";
+</script>

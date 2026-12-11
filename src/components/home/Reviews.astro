@@ -1,0 +1,24 @@
+---
+import { REVIEWS } from "../../data/site.js";
+/* The shortest review carries the display quote; the rest sit below it. */
+const lead = [...REVIEWS].sort((a, b) => a.text.length - b.text.length)[0];
+const rest = REVIEWS.filter((r) => r !== lead);
+---
+<section id="ervaringen" class="on-brand sheet reviews" aria-labelledby="rv-t">
+  <div class="wrap sec">
+    <p class="mono chap"><i></i>10 / Ervaringen</p>
+    <h2 id="rv-t" class="sr-only">Wat klanten zeggen</h2>
+    <figure class="rv-lead" data-rv>
+      <blockquote><p>{lead.text}</p></blockquote>
+      <figcaption class="mono">{lead.name} · {lead.org}</figcaption>
+    </figure>
+    <ul class="rv-list">
+      {rest.map((r, i) => (
+        <li data-rv style={`--d:${i * 0.06}s`}>
+          <blockquote><p>{r.text}</p></blockquote>
+          <p class="mono">{r.name} · {r.org}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,239 @@
+/* ==========================================================================
+   TodayOnline — Design Tokens
+   Version 1.0 · December 2026
+   Source of truth: BRAND_GUIDELINES.md and DESIGN_SYSTEM.md
+   Values marked [site] are taken unchanged from the live site (todayonline.nl).
+   Values marked [new] are added in brand system v1.0.
+
+   Usage
+   - Plain CSS / Astro: import once in the base layout, then use var(--to-*).
+   - React: import "./DESIGN_TOKENS.css" in the root component.
+   - Tailwind v4: see DESIGN_SYSTEM.md §12 for the @theme mapping.
+   - Fonts (npm): @fontsource-variable/league-spartan,
+     @fontsource-variable/instrument-sans, @fontsource-variable/geist-mono
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Brand colours (fixed, never themed)
+     ------------------------------------------------------------------------ */
+  --to-green: #083422;          /* [site] Diepgroen. Measured from logo file. */
+  --to-orange: #FE6F24;         /* [site] Signaaloranje. Measured from logo file. */
+  --to-orange-text: #B84A0E;    /* [new]  Oranje voor tekst op licht (4.9:1). */
+  --to-white: #FFFFFF;
+
+  /* Green scale (derived from --to-green) */
+  --to-green-950: #0B1511;      /* [site] dark-mode background */
+  --to-green-900: #083422;      /* = brand green */
+  --to-green-850: #111E19;      /* [site] dark-mode surface */
+  --to-green-800: #113427;      /* [site] brand sheet in dark mode */
+  --to-green-700: #2B5646;      /* [site] lines on green */
+  --to-green-500: #56675F;      /* [site] muted text on light */
+  --to-green-300: #A9C0B4;      /* [site] muted text on green */
+  --to-green-200: #B4C2B9;      /* [site] strong lines on light */
+  --to-green-100: #DBE3DD;      /* [site] lines on light */
+  --to-green-50:  #E9EFEA;      /* [site] image slot / placeholder */
+  --to-green-25:  #EEF4EF;      /* [site] text on green */
+  --to-paper:     #F5F8F5;      /* [site] light background */
+  --to-ink:       #10231C;      /* [site] body text on light */
+
+  /* Functional */
+  --to-error: #B3261E;          /* [site] */
+  --to-error-on-dark: #FF8A80;  /* [site] */
+  --to-success: #2F7A4F;        /* [new]  4.9:1 on paper */
+  --to-warning: #8A5A00;        /* [new]  5.5:1 on paper */
+
+  /* ------------------------------------------------------------------------
+     2. Semantic colours — light theme (default)
+     ------------------------------------------------------------------------ */
+  --bg: var(--to-paper);
+  --surface: var(--to-white);
+  --slot: var(--to-green-50);
+  --ink: var(--to-ink);
+  --heading: var(--to-green);
+  --muted: var(--to-green-500);
+  --line: var(--to-green-100);
+  --line-strong: var(--to-green-200);
+  --accent: var(--to-orange);          /* fills, bars, ticks, focus */
+  --accent-text: var(--to-orange-text);/* orange TEXT on light backgrounds */
+  --on-accent: var(--to-green);        /* text on orange: 4.9:1 */
+  --brand-bg: var(--to-green);
+  --on-brand: var(--to-green-25);
+  --on-brand-muted: var(--to-green-300);
+  --brand-line: var(--to-green-700);
+  --error: var(--to-error);
+
+  /* ------------------------------------------------------------------------
+     3. Typography
+     ------------------------------------------------------------------------ */
+  --f-display: "League Spartan Variable", "League Spartan", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Instrument Sans Variable", "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Fluid sizes: mobile (360px) → desktop (1280px) */
+  --t-display: clamp(2.4rem, 6.4vw, 5.4rem);   /* [site] 38 → 86px  statement / contact */
+  --t-h1: clamp(2.6rem, 5.6vw, 4.8rem);        /* [site] 42 → 77px */
+  --t-h2: clamp(2rem, 4.4vw, 3.6rem);          /* [site] 32 → 58px */
+  --t-h3: clamp(1.35rem, 2.1vw, 1.8rem);       /* [site] 22 → 29px */
+  --t-h4: 1.25rem;                             /* [new]  20px */
+  --t-lede: clamp(1.1rem, 1.5vw, 1.3rem);      /* [site] 18 → 21px */
+  --t-body: 1.0625rem;                         /* [site] 17px */
+  --t-small: 0.9375rem;                        /* [new]  15px */
+  --t-caption: 0.8125rem;                      /* [new]  13px */
+  --t-mono: 0.75rem;                           /* [site] 12px, uppercase labels */
+
+  --lh-tight: 1;        /* display, h1, h2 */
+  --lh-snug: 1.1;       /* h3, h4 */
+  --lh-lede: 1.5;
+  --lh-body: 1.6;
+
+  --ls-display: -0.03em;   /* h1, h2, display */
+  --ls-heading: -0.02em;   /* h3, h4 */
+  --ls-body: 0;
+  --ls-mono: 0.06em;       /* uppercase mono labels */
+
+  /* ------------------------------------------------------------------------
+     4. Spacing (4px base)
+     ------------------------------------------------------------------------ */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+  --sp-32: 128px;
+
+  --gutter: clamp(20px, 5vw, 56px);     /* [site] page side padding */
+  --sec: clamp(72px, 10vw, 148px);      /* [site] vertical section padding */
+  --stack: clamp(40px, 6vw, 80px);      /* [site] heading → content */
+
+  /* ------------------------------------------------------------------------
+     5. Layout
+     ------------------------------------------------------------------------ */
+  --container: 1280px;       /* [site] */
+  --container-text: 46em;    /* [site] max line block for headings + intro */
+  --measure: 36em;           /* [site] max width of running text */
+  --grid-cols: 12;
+  --grid-gap: clamp(20px, 3vw, 48px);
+  --hdr: 64px;               /* [site] header height */
+  --raster: 64px;            /* [site] background grid cell */
+
+  /* Breakpoints (for reference; CSS custom properties cannot be used in @media)
+     sm 560px · md 900px · lg 1280px                                       */
+
+  /* ------------------------------------------------------------------------
+     6. Borders & radius
+     ------------------------------------------------------------------------ */
+  --bw: 1px;
+  --bw-strong: 2px;
+  --r-0: 0;
+  --r-xs: 2px;        /* [new] focus outline, tiny marks */
+  --r-sm: 6px;        /* [site] photo frames, inputs */
+  --r-md: 10px;       /* [site] browser frames, project shots */
+  --r-lg: 14px;       /* [site] panels on green (form, process) */
+  --r-sheet: clamp(20px, 3vw, 40px);  /* [site] green "sheet" top corners */
+  --r-pill: 999px;                    /* [site] buttons, chips, burger */
+  --r-button: var(--r-pill);          /* [site] approved: buttons stay pill-shaped */
+
+  /* ------------------------------------------------------------------------
+     7. Shadows (used sparingly; lines do the work)
+     ------------------------------------------------------------------------ */
+  --shadow-none: none;
+  --shadow-lift: 0 30px 50px -36px color-mix(in srgb, var(--ink) 60%, transparent);  /* [site] hover on work */
+  --shadow-float: 0 18px 40px -22px color-mix(in srgb, var(--ink) 55%, transparent); /* [site] floating wireframe */
+  --shadow-device: 0 40px 90px -30px rgba(0, 0, 0, .6);                              /* [site] device mockups */
+
+  /* ------------------------------------------------------------------------
+     8. Motion
+     ------------------------------------------------------------------------ */
+  --ease: cubic-bezier(.2, .7, .2, 1);   /* [site] the only easing curve */
+  --dur-fast: .2s;     /* colour, border */
+  --dur-base: .3s;     /* underline, hover */
+  --dur-slow: .6s;     /* panels, images */
+  --dur-reveal: .8s;   /* scroll reveal */
+  --reveal-distance: 22px;
+  --stagger: .1s;
+
+  /* ------------------------------------------------------------------------
+     9. Signature elements
+     ------------------------------------------------------------------------ */
+  --bar-h: 4px;                 /* "de balk": the i-bar from the logo, as UI rule */
+  --bar-h-lg: 8px;              /* social / print */
+  --tick-size: 18px;            /* corner ticks around images */
+  --tick-w: 1.5px;
+  --chap-dash: 28px;            /* the dash before "01 /" chapter labels */
+
+  /* ------------------------------------------------------------------------
+     10. Z-index
+     ------------------------------------------------------------------------ */
+  --z-base: 0;
+  --z-raised: 3;
+  --z-tooltip: 5;
+  --z-header: 30;
+  --z-overlay: 50;
+}
+
+/* Dark theme: automatic, unless the page forces light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--to-green-950);
+    --surface: var(--to-green-850);
+    --slot: #15241E;
+    --ink: #E8EFEA;
+    --heading: #E8EFEA;
+    --muted: #9BAEA4;
+    --line: #22342C;
+    --line-strong: #3A5146;
+    --accent-text: var(--to-orange);   /* 6.6:1 on dark */
+    --brand-bg: var(--to-green-800);
+    --error: var(--to-error-on-dark);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: var(--to-green-950);
+  --surface: var(--to-green-850);
+  --slot: #15241E;
+  --ink: #E8EFEA;
+  --heading: #E8EFEA;
+  --muted: #9BAEA4;
+  --line: #22342C;
+  --line-strong: #3A5146;
+  --accent-text: var(--to-orange);
+  --brand-bg: var(--to-green-800);
+  --error: var(--to-error-on-dark);
+  color-scheme: dark;
+}
+
+/* Green context: put .on-brand on any section with a green background */
+.on-brand {
+  --heading: var(--on-brand);
+  --ink: var(--on-brand);
+  --muted: var(--on-brand-muted);
+  --line: var(--brand-line);
+  --line-strong: var(--brand-line);
+  --accent-text: var(--to-orange);   /* 4.9:1 on green */
+  background: var(--brand-bg);
+  color: var(--on-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0s;
+    --dur-base: 0s;
+    --dur-slow: 0s;
+    --dur-reveal: 0s;
+    --reveal-distance: 0px;
+  }
+}

@@ -1,26 +1,57 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Footer from "../../components/Footer.astro";
-import ProjectCard from "../../components/ProjectCard.astro";
+import Shot from "../../components/Shot.astro";
 import { getContent } from "../../data/cms.js";
+import { shotsFor } from "../../data/shots.js";
 const { projects } = await getContent();
+const items = projects.map((p) => {
+  const [c1, c2, acc] = p.colors || ["#083422", "#1C4A37", "#FE6F24"];
+  return { p, shot: shotsFor(p).desktop, kind: /webshop/i.test(p.services) ? "webshop" : "website", c1, c2, acc };
+});
 ---
 <Base title="Werk | TodayOnline" description="Websites en webshops die ik heb gemaakt, met per project de aanpak, de diensten en de gebruikte tools." current="werk">
-  <main>
+  <main id="main">
     <section class="wrap ov-head">
       <p class="mono chap"><i></i>Werk</p>
-      <h1>Websites die zo zijn ontstaan.</h1>
-      <p class="lede">Websites en webshops die ik heb gemaakt. Open een project voor meer over de aanpak, de diensten en de gebruikte tools.</p>
+      <h1>Websites die zo zijn ontstaan<em>.</em></h1>
+      <p class="lede">Websites en webshops die ik heb ontworpen, gebouwd of technisch ondersteun. Open een project voor de aanpak, de diensten en de gebruikte tools.</p>
+      <div class="ov-filter" role="group" aria-label="Filter op soort">
+        <button type="button" data-f="all" aria-pressed="true">Alles <span class="mono">{String(items.length).padStart(2, "0")}</span></button>
+        <button type="button" data-f="website" aria-pressed="false">Websites</button>
+        <button type="button" data-f="webshop" aria-pressed="false">Webshops</button>
+      </div>
     </section>
     <section class="wrap ov-list" aria-label="Alle projecten">
-      <ul class="pcards two">{projects.map((p) => <ProjectCard p={p} sizes="(max-width:860px) 100vw, 50vw" />)}</ul>
+      {items.map(({ p, shot, kind, c1, c2, acc }, i) => (
+        <article class="wk" data-kind={kind} style={`--wk-bg:${c1};--wk-grid:color-mix(in srgb,${c2} 60%,transparent);--wk-acc:${acc}`}>
+          <a class="wk-shot" href={`/werk/${p.id}/`} tabindex="-1" aria-hidden="true">
+            <div class="pbrowser"><div class="pbar"><i><b></b></i><span>{p.host}</span></div><div class="pview">{shot && <Shot shot={shot} alt="" sizes="(max-width:900px) 92vw, 760px" widths={[600, 1000, 1500]} eager={i < 2} />}</div></div>
+          </a>
+          <div class="wk-meta">
+            <p class="mono">{String(i + 1).padStart(2, "0")} / {kind === "webshop" ? "Webshop" : "Website"}{p.year ? ` · ${p.year}` : ""}</p>
+            <h2><a href={`/werk/${p.id}/`}>{p.name}</a><em>.</em></h2>
+            {p.intro && <p class="intro">{p.intro}</p>}
+            <p class="mono">{p.services}</p>
+            <p class="j-links"><a class="go" href={`/werk/${p.id}/`}>Over dit project <span aria-hidden="true">→</span></a><a class="go mono" href={p.website} target="_blank" rel="noopener">{p.host} <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </article>
+      ))}
     </section>
-    <section class="on-brand ov-cta">
+    <section class="ov-cta">
       <div class="wrap">
-        <div><h2>Een idee voor jouw website?</h2><p>Vertel me wat je voor je ziet. Je schakelt rechtstreeks met mij.</p></div>
+        <div><h2>Een idee voor jouw website<em>?</em></h2><p>Vertel me wat je voor je ziet. Je schakelt rechtstreeks met mij.</p></div>
         <a class="btn btn-primary" href="/#contact">Bespreek je project <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
   <Footer />
+  <script>
+    const btns = [...document.querySelectorAll(".ov-filter button")];
+    btns.forEach((b) => b.addEventListener("click", () => {
+      btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const f = b.dataset.f;
+      document.querySelectorAll(".wk").forEach((el) => { el.hidden = f !== "all" && el.dataset.kind !== f; });
+    }));
+  </script>
 </Base>

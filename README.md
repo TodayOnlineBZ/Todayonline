@@ -1,6 +1,6 @@
 # TodayOnline
 
-De onepager van TodayOnline, gebouwd met Astro.
+De website van TodayOnline, gebouwd met Astro, Three.js en Sanity.
 
 ## Lokaal draaien
 
@@ -17,12 +17,9 @@ npm run build
 
 De site komt in `dist/`.
 
-## Cloudflare Pages
+## Hosting
 
-- Framework preset: Astro
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Node-versie: 22 (staat in `.nvmrc`)
+Vercel is de enige productieplek (GitHub-koppeling: elke branch krijgt een preview, `main` gaat live). Doorverwijzingen van oude adressen staan in `vercel.json`.
 
 ## Waar staat wat
 
@@ -30,7 +27,8 @@ De site komt in `dist/`.
 - `src/components/`: één bestand per sectie van de pagina.
 - `src/assets/work/`: screenshots van projecten. Bestandsnaam `<naam>-desktop.jpg`; een lange screenshot scrolt vanzelf.
 - `public/tools/`: de toollogo's als masker.
-- `public/_redirects` (Cloudflare) en `vercel.json` (Vercel): doorverwijzingen van de oude WordPress-adressen.
+- `vercel.json`: doorverwijzingen van de oude WordPress-adressen.
+- `src/components/home/Journey.astro` + `src/scripts/world/`: de 3D-reis op de homepage. Zie `docs/WORLD_BIBLE.md`.
 - `src/pages/privacy.astro` en `disclaimer.astro`: tekst nog overzetten.
 
 ## Sanity (inhoud beheren)
@@ -43,5 +41,5 @@ De site komt in `dist/`.
 
 ### Automatisch opnieuw bouwen na publiceren
 
-1. Cloudflare Pages: Settings, Builds & deployments, Deploy hooks. Maak een hook aan en kopieer de URL.
+1. Vercel: Project Settings, Git, Deploy Hooks. Maak een hook voor `main` aan en kopieer de URL.
 2. Sanity: sanity.io/manage, project TodayOnline, API, Webhooks. Maak een webhook met die URL, methode POST, bij create, update en delete.
